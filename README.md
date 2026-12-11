@@ -28,7 +28,7 @@ All resources live in a dedicated sandbox account, region `eu-west-1`.
 - **Least privilege everywhere.** Each Lambda has its own role: `create` can only `PutItem`, `redirect` can only `GetItem`, and both can only write to their own log group. A resource-based policy lets only this API, and only the matching method, invoke each function.
 - **Log groups owned by Terraform.** The functions cannot create log groups, so no log group is left without retention.
 - **Cost guardrails by design.** Throttled requests are rejected by API Gateway before reaching Lambda; DynamoDB is on-demand and old items expire through TTL. At rest the workload costs practically nothing.
-- **Secrets out of the repository.** The alarm email is a GitHub secret, exposed to Terraform as `TF_VAR_alarm_email`; the API key is read from Terraform state and shared out of band.
+- **Secrets out of the repository.** The alarm email is a GitHub secret, exposed to Terraform as `TF_VAR_alarm_email`; the API key is read from Terraform state and shared out of band. The pipeline role ARN (`AWS_ROLE_ARN`) and the state bucket (`TF_STATE_BUCKET`, passed to `terraform init -backend-config`) are GitHub secrets too, so no account id appears in the code.
 - **Everything through pull requests.** Infrastructure changes are reviewed as a plan on the PR and applied by the pipeline after merge.
 
 ## Differences from the original lab
